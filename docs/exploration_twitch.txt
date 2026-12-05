@@ -1,0 +1,97 @@
+ nb_lignes | nb_jeux | nb_mois | premier_mois | dernier_mois 
+-----------+---------+---------+--------------+--------------
+     21000 |    2360 |     105 | 2016-01      | 2024-09
+(1 row)
+
+ nb_lignes | year | month 
+-----------+------+-------
+(0 rows)
+
+                game                 | year | month | nb 
+-------------------------------------+------+-------+----
+ Among Us                            | 2023 | 01    |  2
+ Atlas                               | 2019 | 01    |  2
+ Resident Evil                       | 2016 | 10    |  2
+ Dungeons & Dragons                  | 2018 | 09    |  2
+ Resident Evil 2                     | 2019 | 01    |  2
+ Stray                               | 2022 | 07    |  2
+ Retro                               | 2021 | 09    |  2
+ Resident Evil 4                     | 2023 | 03    |  2
+ Paper Mario: The Thousand-Year Door | 2024 | 05    |  2
+ Retro                               | 2021 | 10    |  2
+(10 rows)
+
+ game_vide | heures_vides | heures_zero 
+-----------+--------------+-------------
+         1 |            0 |           0
+(1 row)
+
+ min_heures | max_heures | min_rang | max_rang 
+------------+------------+----------+----------
+      89811 |  344551979 |        1 |      200
+(1 row)
+
+ noms_abimes 
+-------------
+          23
+(1 row)
+
+                          game                          
+--------------------------------------------------------
+ Death Stranding: Directorâ€™s Cut
+ God of War RagnarÃ¶k
+ Grand Theft Auto: San Andreas – The Definitive Edition
+ Grand Theft Auto: Vice City – The Definitive Edition
+ PokÃ©mon Black/White Version 2
+ PokÃ©mon Brilliant Diamond/Shining Pearl
+ PokÃ©mon Community Game
+ PokÃ©mon Emerald
+ PokÃ©mon Emerald Version
+ PokÃ©mon FireRed/LeafGreen
+ PokÃ©mon GO
+ PokÃ©mon HeartGold/SoulSilver
+ PokÃ©mon Infinite Fusion
+ PokÃ©mon Legends: Arceus
+ PokÃ©mon Mystery Dungeon: Explorers of Sky
+(15 rows)
+
+ rank | year | month | hours_watched 
+------+------+-------+---------------
+ 162  | 2019 | 02    | 317951
+(1 row)
+
+              game              | nb_mois_top200 
+--------------------------------+----------------
+ Dungeons & Dragons             |            106
+ Retro                          |            106
+ osu!                           |            105
+ Talk Shows & Podcasts          |            105
+ The Elder Scrolls Online       |            105
+ 7 Days to Die                  |            105
+ The Sims 4                     |            105
+ SMITE                          |            105
+ DayZ                           |            105
+ Warcraft III                   |            105
+ Euro Truck Simulator 2         |            105
+ Grand Theft Auto V             |            105
+ World of Warcraft              |            105
+ Tom Clancy's Rainbow Six Siege |            105
+ Hearthstone                    |            105
+(15 rows)
+
+ nb_mois | premier | dernier 
+---------+---------+---------
+     105 | 2016-01 | 2024-09
+(1 row)
+
+ year | month | heures_top200 | heures_global 
+------+-------+---------------+---------------
+ 2016 | 08    |     402928621 |     382117373
+ 2016 | 04    |     441211782 |     377975447
+(2 rows)
+
+ jeux_steam_trouves_sur_twitch 
+-------------------------------
+                           517
+(1 row)
+

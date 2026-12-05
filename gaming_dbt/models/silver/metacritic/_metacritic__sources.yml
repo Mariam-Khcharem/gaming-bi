@@ -1,0 +1,12 @@
+# ============================================================
+# Source Metacritic (Personne 3) : table brute chargée dans bronze
+# ============================================================
+version: 2
+
+sources:
+  - name: bronze_metacritic
+    schema: bronze
+    description: "Notes Metacritic toutes plateformes (pas seulement Steam). Fichier : games.csv (UTF-8)."
+    tables:
+      - name: metacritic_games
+        description: "Une ligne par jeu, plateforme et date de sortie (142 417 lignes attendues). Metascore sur 100, userscore sur 10, 'tbd' = pas de note."

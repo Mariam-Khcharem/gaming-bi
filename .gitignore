@@ -1,0 +1,6 @@
+data/raw/
+data/*BACKUP*
+logs/
+gaming_dbt/target/
+gaming_dbt/logs/
+gaming_dbt/dbt_packages/

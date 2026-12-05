@@ -1,0 +1,12 @@
+# ============================================================
+# Source VGChartz (Personne 4) : table brute chargée dans bronze
+# ============================================================
+version: 2
+
+sources:
+  - name: bronze_vgchartz
+    schema: bronze
+    description: "Ventes de jeux par console (en millions d'exemplaires). Fichier : vgchartz-2024.csv (UTF-8, et non Latin-1 comme l'indiquait le README)."
+    tables:
+      - name: vgchartz_sales
+        description: "Une ligne par titre et console (64 016 lignes attendues). Seules 18 922 lignes ont des ventes, qui s'arrêtent vers 2018."

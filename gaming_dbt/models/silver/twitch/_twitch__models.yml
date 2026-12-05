@@ -1,0 +1,46 @@
+# ============================================================
+# Documentation et tests des modèles Twitch (Personne 2)
+# ============================================================
+version: 2
+
+models:
+  - name: twitch_games_clean
+    description: "Audience Twitch du top 200 par jeu et par mois (janv. 2016 - sept. 2024). Grain : une ligne par jeu et par mois. Un mois absent = hors du top 200, jamais zéro."
+    columns:
+      - name: game_name
+        description: "Nom du jeu (encodage réparé)."
+        data_tests:
+          - not_null
+      - name: title_key
+        description: "Nom normalisé (macro title_key) pour la jointure avec Steam."
+      - name: month_date
+        description: "Premier jour du mois."
+        data_tests:
+          - not_null
+      - name: best_rank
+        description: "Meilleur rang du jeu dans le top 200 ce mois-là."
+        data_tests:
+          - not_null
+      - name: hours_watched
+        description: "Heures regardées sur Twitch pour ce jeu ce mois-là."
+        data_tests:
+          - not_null
+      - name: nb_lignes_regroupees
+        description: "Nombre de lignes source fusionnées (2 = doublon regroupé)."
+
+  - name: twitch_global_clean
+    description: "Totaux mensuels de toute la plateforme Twitch. Grain : une ligne par mois."
+    columns:
+      - name: month_date
+        description: "Premier jour du mois (clé primaire)."
+        data_tests:
+          - unique
+          - not_null
+      - name: platform_hours_watched
+        description: "Heures regardées sur toute la plateforme ce mois-là."
+        data_tests:
+          - not_null
+      - name: mois_incoherent
+        description: "Vrai si le top 200 dépasse le total de la plateforme (donnée globale fausse) : pas de part d'audience calculée ce mois-là."
+        data_tests:
+          - not_null

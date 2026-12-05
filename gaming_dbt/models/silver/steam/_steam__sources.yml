@@ -1,0 +1,12 @@
+# ============================================================
+# Source Steam (Personne 1) : table brute chargée dans bronze
+# ============================================================
+version: 2
+
+sources:
+  - name: bronze_steam
+    schema: bronze
+    description: "Jeux Steam populaires (10 001+ avis chacun), snapshot unique. Fichier : popular_steam_games.csv (UTF-8)."
+    tables:
+      - name: steam_games
+        description: "Une ligne par jeu Steam (1 111 lignes attendues). Toutes les colonnes en texte."

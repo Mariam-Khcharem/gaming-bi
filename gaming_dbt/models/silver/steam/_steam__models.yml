@@ -1,0 +1,55 @@
+# ============================================================
+# Documentation et tests du modèle Steam (Personne 1)
+# Chaque test = une règle métier écrite en code.
+# Si les données la violent, le test échoue et la chaîne s'arrête.
+# ============================================================
+version: 2
+
+models:
+  - name: steam_games_clean
+    description: "Jeux Steam populaires nettoyés et typés. Grain : une ligne par jeu (app_id)."
+    columns:
+      - name: app_id
+        description: "Identifiant Steam du jeu (clé primaire)."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: game_name
+        description: "Nom du jeu tel qu'affiché sur Steam."
+        data_tests:
+          - not_null
+
+      - name: title_key
+        description: "Nom normalisé (macro title_key) pour la jointure avec Twitch, Metacritic et VGChartz. NULL si le nom n'a aucune lettre latine (1 jeu)."
+
+      - name: release_year
+        description: "Année de sortie."
+        data_tests:
+          - not_null
+
+      - name: total_reviews
+        description: "Nombre total d'avis (mesure de portée / Reach)."
+        data_tests:
+          - not_null
+
+      - name: positive_review_rate
+        description: "Part d'avis positifs, entre 0 et 1 (mesure de qualité / Quality)."
+        data_tests:
+          - not_null
+
+      - name: peak_ccu_yesterday
+        description: "Pic de joueurs simultanés la veille (mesure de longévité / Staying power). NULL si la valeur source (0) n'est pas crédible."
+
+      - name: ccu_suspect
+        description: "Vrai si la source indiquait 0 joueur (jeux lancés via une autre application)."
+        data_tests:
+          - not_null
+
+      - name: list_price_usd
+        description: "Prix normal recalculé : prix soldé / (1 - remise / 100)."
+        data_tests:
+          - not_null
+
+      - name: metacritic_score
+        description: "Note Metacritic sur 100 affichée sur Steam. NULL si 'NA' dans la source (500 jeux)."

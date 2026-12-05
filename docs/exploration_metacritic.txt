@@ -1,0 +1,78 @@
+ nb_lignes | nb_jeux | nb_plateformes 
+-----------+---------+----------------
+    142417 |  108088 |             23
+(1 row)
+
+ doublons_exacts 
+-----------------
+               7
+(1 row)
+
+ cles_en_double 
+----------------
+            154
+(1 row)
+
+ nom_vide | metascore_vide | metascore_tbd | userscore_vide | userscore_tbd | resume_vide 
+----------+----------------+---------------+----------------+---------------+-------------
+        0 |              0 |        112155 |              0 |        105986 |       17715
+(1 row)
+
+ metascore_ok | userscore_ok | les_deux_notes 
+--------------+--------------+----------------
+        30262 |        36431 |          24248
+(1 row)
+
+                name                |   platform    |   release_date    | metascore | userscore 
+------------------------------------+---------------+-------------------+-----------+-----------
+ 4 Elements                         | DS            | April 19, 2011    | tbd       | tbd
+ 4 Elements                         | DS            | February 12, 2015 | tbd       | tbd
+ 8Doors: Arum's Afterlife Adventure | PC            | April 8, 2021     | tbd       | 6.3
+ 8Doors: Arum's Afterlife Adventure | PC            | August 19, 2021   | tbd       | tbd
+ A-Men                              | PlayStation 3 | October 17, 2012  | tbd       | tbd
+ A-Men                              | PlayStation 3 | March 26, 2013    | 67        | 6.2
+(6 rows)
+
+ meta_min | meta_max | user_min | user_max 
+----------+----------+----------+----------
+        8 |       99 |      0.2 |      9.8
+(1 row)
+
+   release_date    
+-------------------
+ February 10, 2022
+ May 11, 2014
+ January 12, 2018
+ February 6, 2018
+ March 8, 2018
+(5 rows)
+
+ dates_bizarres 
+----------------
+              0
+(1 row)
+
+ premiere_annee | derniere_annee 
+----------------+----------------
+ 1986           | 2023
+(1 row)
+
+   platform    |  nb   
+---------------+-------
+ PC            | 80803
+ iOS           | 12247
+ Switch        |  9718
+ PlayStation 4 |  9133
+ Xbox One      |  7018
+ PlayStation 3 |  3149
+ Xbox 360      |  2963
+ DS            |  2359
+ Wii           |  2039
+ PlayStation 5 |  1919
+(10 rows)
+
+ jeux_steam_trouves_sur_metacritic 
+-----------------------------------
+                               724
+(1 row)
+

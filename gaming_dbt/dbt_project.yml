@@ -1,0 +1,47 @@
+# ============================================================
+# dbt_project.yml : configuration du projet dbt
+# Projet : Gaming Market Trend Intelligence
+# ============================================================
+
+name: 'gaming_dbt'
+version: '1.0.0'
+
+# Profil de connexion (défini dans C:\Users\<vous>\.dbt\profiles.yml)
+profile: 'gaming_dbt'
+
+# Où dbt trouve chaque type de fichier
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+# Dossiers supprimés par "dbt clean"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# ------------------------------------------------------------
+# Configuration des modèles : une couche = un schéma PostgreSQL
+# ------------------------------------------------------------
+models:
+  gaming_dbt:
+
+    # Couche SILVER : données nettoyées et typées (une source = un dossier)
+    silver:
+      +schema: silver
+      +materialized: table   # table = supprimée et reconstruite à chaque exécution (rejouable)
+      steam:                 # Personne 1
+        +tags: ['steam']
+      twitch:                # Personne 2
+        +tags: ['twitch']
+      metacritic:            # Personne 3
+        +tags: ['metacritic']
+      vgchartz:              # Personne 4
+        +tags: ['vgchartz']
+
+    # Couche GOLD : modèle en étoile + KPI (assemblage commun)
+    gold:
+      +schema: gold
+      +materialized: table

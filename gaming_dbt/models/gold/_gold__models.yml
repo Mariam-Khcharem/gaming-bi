@@ -1,0 +1,282 @@
+# ============================================================
+# Documentation et tests de la couche GOLD (assemblage commun)
+# ============================================================
+version: 2
+
+models:
+  - name: dim_date
+    description: "Dimension temps partagée. Grain : un jour (1970-2024)."
+    columns:
+      - name: date_id
+        description: "Clé de la date au format AAAAMMJJ (ex. 20101201)."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_genre
+    description: "Dimension genre (les 10 genres Steam + 0 = Non classé). Langage commun entre les 4 sources."
+    columns:
+      - name: genre_id
+        description: "Clé du genre (0 = Non classé)."
+        data_tests:
+          - unique
+          - not_null
+      - name: genre_name
+        description: "Nom du genre (Action, Strategy, RPG...)."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_title
+    description: "Dimension titre partagée : tous les titres des 4 sources, reliés par la clé title_key. Grain : un titre."
+    columns:
+      - name: title_id
+        description: "Clé du titre."
+        data_tests:
+          - unique
+          - not_null
+      - name: title_key
+        description: "Nom normalisé (macro title_key), commun aux 4 sources."
+        data_tests:
+          - unique
+          - not_null
+      - name: title_name
+        description: "Nom d'affichage (Steam en priorité)."
+        data_tests:
+          - not_null
+      - name: genre_source
+        description: "Origine du genre : steam, vgchartz ou aucun."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['steam', 'vgchartz', 'aucun']
+
+  - name: bridge_title_genre
+    description: "Liaison titre <-> genre (plusieurs-à-plusieurs). Grain : un couple (titre, genre)."
+    columns:
+      - name: title_id
+        description: "Clé du titre (dim_title)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_title')
+                field: title_id
+      - name: genre_id
+        description: "Clé du genre (dim_genre)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_genre')
+                field: genre_id
+
+  - name: fact_steam
+    description: "Étoile 1 (Steam) : succès de chaque jeu sur 3 axes (Reach, Quality, Staying power), comparé aux jeux de la même année. Grain : un jeu Steam."
+    columns:
+      - name: app_id
+        description: "Identifiant Steam (un jeu = une ligne)."
+        data_tests:
+          - unique
+          - not_null
+      - name: title_id
+        description: "Clé du titre (dim_title)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_title')
+                field: title_id
+      - name: release_date_id
+        description: "Clé de la date de sortie (dim_date)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_id
+      - name: reach_reviews
+        description: "Reach : nombre total d'avis."
+      - name: quality_positive_rate
+        description: "Quality : part d'avis positifs (0 à 1)."
+      - name: staying_power_per_1000_reviews
+        description: "Staying power : joueurs simultanés hier pour 1 000 avis. NULL si donnée suspecte."
+      - name: success_group
+        description: "Groupe de succès (portée haute/basse x durée haute/basse dans la cohorte d'année)."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Enduring hit', 'Launch-heavy hit', 'Slow burner', 'Faded or niche', 'Donnée suspecte']
+
+  - name: fact_twitch
+    description: "Étoile 2 (Twitch) : attention par titre et par mois dans le top 200. Grain : un titre x un mois."
+    columns:
+      - name: title_id
+        description: "Clé du titre (dim_title)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_title')
+                field: title_id
+      - name: month_date_id
+        description: "Clé du mois (premier jour du mois, dim_date)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_id
+      - name: hours_watched
+        description: "Heures regardées pour ce titre ce mois-là."
+      - name: attention_share
+        description: "Part de toutes les heures Twitch du mois (0 à 1). NULL pour les 2 mois incohérents de 2016."
+
+  - name: fact_metacritic
+    description: "Étoile 3 (Metacritic) : notes des critiques et des joueurs, sur 100. Grain : un titre x une plateforme x une date de sortie (lignes avec au moins une note)."
+    columns:
+      - name: title_id
+        description: "Clé du titre (dim_title)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_title')
+                field: title_id
+      - name: release_date_id
+        description: "Clé de la date de sortie (dim_date)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_id
+      - name: platform
+        description: "Plateforme (attribut propre à Metacritic)."
+        data_tests:
+          - not_null
+      - name: critic_user_gap
+        description: "Metascore - note joueurs (sur 100). Positif = les critiques aiment plus que les joueurs."
+
+  - name: fact_sales
+    description: "Étoile 4 (VGChartz) : ventes historiques en millions, par région. Grain : un titre x une console (lignes avec ventes). Données jusqu'à 2018 environ."
+    columns:
+      - name: title_id
+        description: "Clé du titre (dim_title)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_title')
+                field: title_id
+      - name: release_date_id
+        description: "Clé de la date de sortie (dim_date). NULL si la date est inconnue."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_id
+      - name: genre_id
+        description: "Clé du genre (dim_genre), traduit depuis VGChartz. 0 = Non classé."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_genre')
+                field: genre_id
+      - name: total_sales_m
+        description: "Ventes totales en millions d'exemplaires."
+        data_tests:
+          - not_null
+
+  - name: mart_genre_momentum
+    description: "KPI : momentum des genres. Part de chaque genre parmi les succès Steam de l'année et part d'attention Twitch, avec la variation vs l'année précédente (LAG). Grain : un genre x une année."
+    columns:
+      - name: genre_name
+        description: "Genre."
+        data_tests:
+          - not_null
+      - name: annee
+        description: "Année (sortie pour Steam, diffusion pour Twitch)."
+        data_tests:
+          - not_null
+      - name: steam_share
+        description: "Part des jeux Steam à succès de l'année ayant ce genre (les parts se chevauchent)."
+      - name: twitch_attention_share
+        description: "Part moyenne mensuelle des heures Twitch captées par ce genre."
+      - name: twitch_share_change
+        description: "Variation de la part Twitch vs l'année précédente (LAG)."
+
+  - name: mart_success_profile
+    description: "KPI : profil de chaque groupe de succès (qualité, prix, DLC, multijoueur) et vérification avec la durée de présence dans le top 200 Twitch. Grain : un groupe de succès."
+    columns:
+      - name: success_group
+        description: "Groupe de succès."
+        data_tests:
+          - unique
+          - not_null
+      - name: median_months_top200_twitch
+        description: "Nombre médian de mois dans le top 200 Twitch (jeux présents sur Twitch)."
+
+  - name: mart_genre_success
+    description: "KPI : sur-représentation (lift) de chaque genre dans chaque groupe de succès. Grain : un genre x un groupe."
+    columns:
+      - name: success_group
+        description: "Groupe de succès."
+        data_tests:
+          - not_null
+      - name: genre_name
+        description: "Genre."
+        data_tests:
+          - not_null
+      - name: lift
+        description: "Part du genre dans le groupe / part du genre parmi tous les jeux. > 1 = sur-représenté."
+
+  - name: mart_publisher_concentration
+    description: "KPI : concentration des éditeurs par genre (top 3, indice HHI). Grain : un genre."
+    columns:
+      - name: genre_name
+        description: "Genre."
+        data_tests:
+          - unique
+          - not_null
+      - name: hhi
+        description: "Indice Herfindahl (0 à 10 000). > 2 500 = très concentré."
+
+  - name: mart_coverage
+    description: "Couverture : titres par source, titres aussi présents sur Steam, part de la mesure avec un genre connu. Grain : une source."
+    columns:
+      - name: source
+        description: "Source de données."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: mart_feature_trend
+    description: "KPI : évolution des caractéristiques des succès Steam (multijoueur, coop, prix, DLC) par année de sortie. Grain : une année."
+    columns:
+      - name: annee
+        description: "Année de sortie."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: mart_twitch_risers
+    description: "KPI : titres qui gagnent le plus d'attention Twitch (janv.-sept. 2024 vs janv.-sept. 2023). Grain : un titre."
+    columns:
+      - name: title_id
+        description: "Clé du titre."
+        data_tests:
+          - unique
+          - not_null
+      - name: share_gain
+        description: "Gain de part d'attention moyenne mensuelle (2024 - 2023, mêmes mois)."
+
+  - name: mart_genre_scorecard
+    description: "Fiche de décision : un genre par ligne, avec les signaux des 4 sources (momentum Steam et Twitch, durée, concurrence, critiques vs joueurs, Japon). Grain : un genre."
+    columns:
+      - name: genre_name
+        description: "Genre."
+        data_tests:
+          - unique
+          - not_null

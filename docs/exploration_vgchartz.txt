@@ -1,0 +1,118 @@
+ nb_lignes | nb_titres | nb_consoles | nb_genres | nb_editeurs 
+-----------+-----------+-------------+-----------+-------------
+     64016 |     39798 |          81 |        20 |        3383
+(1 row)
+
+ cles_en_double 
+----------------
+            224
+(1 row)
+
+ titre_vide | ventes_vides | note_vide | date_vide | dev_vide 
+------------+--------------+-----------+-----------+----------
+          0 |        45094 |     57338 |      7051 |       17
+(1 row)
+
+ lignes_avec_ventes | pourcentage 
+--------------------+-------------
+              18922 |        29.6
+(1 row)
+
+ ventes_min | ventes_max | note_min | note_max 
+------------+------------+----------+----------
+          0 |      20.32 |        1 |       10
+(1 row)
+
+ lignes_incoherentes 
+---------------------
+                   0
+(1 row)
+
+ annee | lignes_avec_ventes 
+-------+--------------------
+ 2020  |                 28
+ 2019  |                 35
+ 2018  |                660
+ 2017  |                689
+ 2016  |                612
+ 2015  |                640
+ 2014  |                630
+ 2013  |                514
+ 2012  |                694
+ 2011  |               1252
+ 2010  |               1381
+ 2009  |               1753
+(12 rows)
+
+      genre       |  nb  
+------------------+------
+ Misc             | 9304
+ Action           | 8557
+ Adventure        | 6260
+ Role-Playing     | 5721
+ Sports           | 5586
+ Shooter          | 5410
+ Platform         | 4001
+ Strategy         | 3685
+ Puzzle           | 3521
+ Racing           | 3425
+ Simulation       | 3158
+ Fighting         | 2367
+ Action-Adventure | 1877
+ Visual Novel     |  493
+ Music            |  297
+ Party            |  151
+ MMO              |  115
+ Education        |   35
+ Board Game       |   33
+ Sandbox          |   20
+(20 rows)
+
+ console |  nb   
+---------+-------
+ PC      | 12617
+ PS2     |  3565
+ DS      |  3288
+ PS4     |  2878
+ PS      |  2707
+ NS      |  2337
+ XBL     |  2120
+ PSN     |  2004
+ XOne    |  1963
+ PS3     |  1905
+(10 rows)
+
+ lignes_ventes_partielles 
+--------------------------
+                      187
+(1 row)
+
+                          title                           | console | total_sales 
+----------------------------------------------------------+---------+-------------
+ Mortal Kombat II (US & Others sales)                     | GEN     | 2.39
+ Star Wars Battlefront II (US sales)                      | PS2     | 2.27
+ Medal of Honor: European Assault (All Region sales)      | PS2     | 1.88
+ NBA Live 06 (All region sales)                           | PS2     | 1.64
+ Tony Hawk's American Wasteland (Old all region sales)    | PS2     | 1.62
+ Midnight Club 3: DUB Edition (America/Others Sales)      | PS2     | 1.6
+ Tony Hawk's American Wasteland (Weekly american sales)   | PS2     | 1.45
+ NBA Live 06 (Weekly american sales)                      | PS2     | 1.42
+ Ratchet & Clank: Up Your Arsenal (Weekly american sales) | PS2     | 1.33
+ Midnight Club 3: DUB Edition (America weekly sales)      | PS2     | 1.29
+(10 rows)
+
+ ventes_zero 
+-------------
+        1352
+(1 row)
+
+ lignes_pc | pc_avec_ventes 
+-----------+----------------
+     12617 |           1560
+(1 row)
+
+ jeux_steam_trouves_sur_vgchartz | dont_avec_ventes 
+---------------------------------+------------------
+                             606 |              132
+(1 row)
+

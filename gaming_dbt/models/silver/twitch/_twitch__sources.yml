@@ -1,0 +1,14 @@
+# ============================================================
+# Source Twitch (Personne 2) : deux tables brutes chargées dans bronze
+# ============================================================
+version: 2
+
+sources:
+  - name: bronze_twitch
+    schema: bronze
+    description: "Audience Twitch mensuelle, janvier 2016 à septembre 2024."
+    tables:
+      - name: twitch_games
+        description: "Top 200 des jeux par mois (21 000 lignes attendues). Encodage mixte UTF-8 / Windows-1252. Un mois absent = hors du top 200, jamais zéro."
+      - name: twitch_global
+        description: "Totaux de toute la plateforme Twitch par mois (105 lignes attendues), pour calculer les parts d'audience."
